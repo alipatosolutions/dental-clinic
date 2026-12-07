@@ -1,11 +1,11 @@
 export const clinicInfo = {
-  brandName: 'Western Dental Clinic',
+  brandName: 'Your Business Name',
   logoPlaceholder: 'YOUR LOGO',
-  tagline: 'WESTERN DENTAL CLINIC',
+  tagline: 'YOUR BUSINESS NAME',
   phoneDisplay: '+1 (310) 555-0194',
   phoneHref: 'tel:+13105550194',
   whatsappNumber: '13105550194',
-  email: 'care@westerndentalclinic.com',
+  email: 'care@yourbusinessname.com',
   hours: [
     { days: 'Monday – Friday', time: '8:00 AM – 6:30 PM' },
     { days: 'Saturday', time: '9:00 AM – 4:00 PM' },
@@ -60,7 +60,7 @@ export const galleryShowcase = [
     title: 'Architectural Reception',
     caption: 'Calm, welcoming arrival designed like a private sanctuary.',
     image: '/images/gallery-lounge.jpg',
-    alt: 'Minimalist warm wood and marble reception desk at Western Dental Clinic',
+    alt: 'Minimalist warm wood and marble reception desk at Your Business Name',
   },
   {
     title: 'Botanical Patient Lounge',
@@ -72,7 +72,7 @@ export const galleryShowcase = [
     title: 'Digital Treatment Suite',
     caption: 'Ergonomic dental chairs paired with low-radiation 3D imaging.',
     image: '/images/hero-clinic.jpg',
-    alt: 'State-of-the-art Western Dental Clinic dental chair and operatory room',
+    alt: 'State-of-the-art Your Business Name dental chair and operatory room',
   },
   {
     title: 'Natural Radiant Results',
@@ -114,7 +114,7 @@ export const testimonials = [
     name: 'Hannah Brooks',
     treatment: 'Porcelain Veneers & Whitening',
     quote:
-      'From the serene lounge to the gentle chairside experience, Western Dental Clinic feels more like a boutique spa than a dental office. My smile looks completely natural.',
+      'From the serene lounge to the gentle chairside experience, Your Business Name feels more like a boutique spa than a dental office. My smile looks completely natural.',
   },
   {
     name: 'David Chen',
@@ -146,7 +146,7 @@ export const clinicTechnologies = [
     metricLabel: 'Scan Time',
     metricValue: '14 sec',
     image: '/images/patient-consultation.jpg',
-    imageAlt: 'Western Dental Clinic specialist reviewing a 3D CBCT dental reconstruction scan',
+    imageAlt: 'Your Business Name specialist reviewing a 3D CBCT dental reconstruction scan',
   },
   {
     id: 'intraoral',
@@ -163,7 +163,7 @@ export const clinicTechnologies = [
     metricLabel: 'Precision',
     metricValue: '20 µm',
     image: '/images/tech-scanner.jpg',
-    imageAlt: 'Modern Western Dental Clinic digital operatory chair and ergonomic equipment',
+    imageAlt: 'Modern Your Business Name digital operatory chair and ergonomic equipment',
   },
   {
     id: 'laser',
@@ -230,7 +230,7 @@ export const smileCases = [
       'Natural micro-texture that reflects light like real enamel',
     ],
     image: '/images/smile-veneers.jpg',
-    imageAlt: 'Radiant natural healthy smile after bespoke porcelain veneers at Western Dental Clinic',
+    imageAlt: 'Radiant natural healthy smile after bespoke porcelain veneers at Your Business Name',
   },
   {
     id: 'aligners',
@@ -280,7 +280,7 @@ export const clinicFaqs = [
   {
     question: 'I feel anxious at the dentist. How do you make visits comfortable?',
     answer:
-      'Every detail of Western Dental Clinic was built to eliminate clinical stress. We offer warm blankets, noise-canceling headphones, soothing botanical aromatherapy, topical numbing gels prior to gentle local anesthesia, and optional oral or IV sedation for complete relaxation.',
+      'Every detail of Your Business Name was built to eliminate clinical stress. We offer warm blankets, noise-canceling headphones, soothing botanical aromatherapy, topical numbing gels prior to gentle local anesthesia, and optional oral or IV sedation for complete relaxation.',
   },
   {
     question: 'Can I preview my porcelain veneers or Invisalign results before starting?',

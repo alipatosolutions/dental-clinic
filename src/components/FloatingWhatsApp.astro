@@ -1,8 +1,7 @@
 ---
 import { clinicInfo } from '../data/clinic';
 
-const defaultMessage =
-  'Hello Western Dental Clinic! I would like to inquire about scheduling an appointment.';
+const defaultMessage = `Hello ${clinicInfo.brandName}! I would like to inquire about scheduling an appointment.`;
 const quickTopics = [
   'Book a General Dentistry Exam & Cleaning',
   'Inquire about Porcelain Veneers & Whitening',
@@ -14,13 +13,14 @@ const quickTopics = [
 <div
   class="fixed bottom-5 right-5 z-50 flex flex-col items-end sm:bottom-7 sm:right-7"
   data-whatsapp-number={clinicInfo.whatsappNumber}
+  data-brand-name={clinicInfo.brandName}
 >
   <!-- Interactive WhatsApp Concierge Popover -->
   <div
     id="wa-chat-card"
     class="mb-3 hidden w-80 overflow-hidden rounded-xl border border-[#DFD7CB] bg-white shadow-2xl shadow-black/25 sm:w-[340px]"
     role="dialog"
-    aria-label="WhatsApp quick chat with Western Dental Clinic"
+    aria-label={`WhatsApp quick chat with ${clinicInfo.brandName}`}
   >
     <!-- Luxury Dark Header -->
     <div class="flex items-center justify-between bg-[#161E19] px-4 py-3.5 text-white">
@@ -98,7 +98,7 @@ const quickTopics = [
     <button
       id="wa-toggle-btn"
       type="button"
-      aria-label="Open WhatsApp chat with Western Dental Clinic"
+      aria-label={`Open WhatsApp chat with ${clinicInfo.brandName}`}
       aria-expanded="false"
       class="relative flex h-14 w-14 cursor-pointer items-center justify-center rounded-full bg-[#25D366] text-white shadow-xl shadow-black/25 transition-transform duration-200 hover:scale-105 hover:bg-[#1EB958] focus:outline-none focus:ring-4 focus:ring-[#25D366]/30"
     >
@@ -120,6 +120,7 @@ const quickTopics = [
   const launchLink = document.getElementById('wa-launch-link') as HTMLAnchorElement | null;
   const container = document.querySelector('[data-whatsapp-number]');
   const waNumber = container?.getAttribute('data-whatsapp-number') || '13105550194';
+  const brandName = container?.getAttribute('data-brand-name') || 'Your Business Name';
 
   const setOpen = (open: boolean) => {
     chatCard?.classList.toggle('hidden', !open);
@@ -136,7 +137,7 @@ const quickTopics = [
   document.querySelectorAll('.wa-topic-btn').forEach((btn) => {
     btn.addEventListener('click', () => {
       const topic = btn.getAttribute('data-wa-topic') || '';
-      const message = `Hello Western Dental Clinic! I would like to: ${topic}.`;
+      const message = `Hello ${brandName}! I would like to: ${topic}.`;
       const url = `https://wa.me/${waNumber}?text=${encodeURIComponent(message)}`;
       if (launchLink) launchLink.href = url;
 

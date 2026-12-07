@@ -2,7 +2,7 @@
 import { clinicInfo } from '../data/clinic';
 
 const whatsappHref = `https://wa.me/${clinicInfo.whatsappNumber}?text=${encodeURIComponent(
-  'Hello Western Dental Clinic! I would like to schedule a dental consultation.'
+  `Hello ${clinicInfo.brandName}! I would like to schedule a dental consultation.`
 )}`;
 ---
 

@@ -6,11 +6,6 @@ export const clinicInfo = {
   phoneHref: 'tel:+13105550194',
   whatsappNumber: '13105550194',
   email: 'care@westerndentalclinic.com',
-  addressLine1: '11420 Santa Monica Blvd, Suite 210',
-  addressLine2: 'Los Angeles, CA 90025',
-  fullAddress: '11420 Santa Monica Blvd, Suite 210, Los Angeles, CA 90025',
-  mapDirectionsUrl:
-    'https://www.google.com/maps/search/?api=1&query=11420+Santa+Monica+Blvd+Los+Angeles+CA+90025',
   hours: [
     { days: 'Monday – Friday', time: '8:00 AM – 6:30 PM' },
     { days: 'Saturday', time: '9:00 AM – 4:00 PM' },
@@ -131,7 +126,7 @@ export const testimonials = [
     name: 'Rachel Alvarez',
     treatment: 'Clear Aligners & Family Care',
     quote:
-      'Dr. Morales is wonderfully patient and thorough. Booking via WhatsApp and visiting their Santa Monica Blvd clinic is effortless.',
+      'Dr. Morales is wonderfully patient and thorough. Booking via WhatsApp and visiting the clinic is effortless.',
   },
 ];
 
@@ -163,7 +158,7 @@ export const clinicTechnologies = [
     highlights: [
       'Completely comfortable, gag-free digital capture',
       'Live smile simulation preview on your very first visit',
-      'Direct digital transfer to master ceramists in Los Angeles',
+      'Direct digital transfer to master ceramists',
     ],
     metricLabel: 'Precision',
     metricValue: '20 µm',
@@ -296,10 +291,5 @@ export const clinicFaqs = [
     question: 'Do you offer same-day emergency dental appointments?',
     answer:
       'Yes. We reserve dedicated daily openings for urgent dental concerns such as toothaches, chipped restorations, or lost crowns. Call our concierge or message us directly on WhatsApp for priority same-day care.',
-  },
-  {
-    question: 'Is parking available at your Santa Monica Blvd location?',
-    answer:
-      'Yes, complimentary validated patient parking is available directly beneath our building at 11420 Santa Monica Blvd, with direct elevator access to Suite 210.',
   },
 ];

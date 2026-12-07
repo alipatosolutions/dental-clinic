@@ -1,0 +1,173 @@
+---
+import { clinicTechnologies } from '../data/clinic';
+---
+
+<section id="technology" class="border-t border-[#E2DBD0] bg-white py-20 lg:py-28">
+  <div class="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+    <!-- Section Header -->
+    <div class="flex flex-col items-start justify-between gap-6 lg:flex-row lg:items-end">
+      <div class="max-w-2xl" data-reveal="up">
+        <p class="text-[11px] font-medium uppercase tracking-[0.28em] text-[#8E7D68]">
+          Digital Precision Suite
+        </p>
+        <h2 class="font-editorial mt-3 text-4xl font-medium tracking-tight text-[#1A1E1B] sm:text-5xl">
+          Technology Designed for Comfort
+        </h2>
+        <p class="mt-3 text-sm leading-relaxed text-[#66635D]">
+          Every suite combines hospital-grade 3D diagnostics with calm, whisper-quiet engineering—so
+          appointments are faster, gentler, and remarkably accurate.
+        </p>
+      </div>
+
+      <!-- Interactive Technology Selector Pills -->
+      <div
+        class="flex flex-wrap gap-2"
+        role="tablist"
+        aria-label="Clinic dental technologies"
+        data-reveal="up"
+        data-delay="2"
+      >
+        {
+          clinicTechnologies.map((tech, idx) => (
+            <button
+              type="button"
+              role="tab"
+              aria-selected={idx === 0 ? 'true' : 'false'}
+              data-tech-tab={tech.id}
+              class:list={[
+                'tech-tab-btn cursor-pointer border px-4 py-2.5 text-[10px] font-medium uppercase tracking-[0.2em] transition-all duration-300',
+                idx === 0
+                  ? 'border-[#161E19] bg-[#161E19] text-[#E6D6BE]'
+                  : 'border-[#E2DBD0] bg-[#F6F3EE] text-[#59554E] hover:border-[#A68B6B] hover:text-[#1A1E1B]',
+              ]}
+            >
+              {tech.badge}
+            </button>
+          ))
+        }
+      </div>
+    </div>
+
+    <!-- Interactive Split Showcase Panels -->
+    <div class="mt-12" data-reveal="up" data-delay="2">
+      {
+        clinicTechnologies.map((tech, idx) => (
+          <div
+            data-tech-panel={tech.id}
+            role="tabpanel"
+            class:list={[
+              'tech-panel grid items-center gap-8 rounded-2xl border border-[#E2DBD0] bg-[#F6F3EE] p-5 sm:p-8 lg:grid-cols-12 lg:gap-12 lg:p-10',
+              idx !== 0 && 'hidden',
+            ]}
+          >
+            <!-- Left Visual Frame -->
+            <div class="relative overflow-hidden rounded-xl bg-[#161E19] lg:col-span-6">
+              <div class="aspect-[4/3] overflow-hidden">
+                <img
+                  src={tech.image}
+                  alt={tech.imageAlt}
+                  class="h-full w-full object-cover object-center transition-transform duration-700 hover:scale-105"
+                  loading="lazy"
+                />
+              </div>
+              <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#111713]/65 via-transparent to-transparent"></div>
+
+              <!-- Floating Precision Metric Badge -->
+              <div class="absolute bottom-4 left-4 right-4 flex items-center justify-between rounded-lg border border-white/15 bg-[#161E19]/85 px-4 py-3 backdrop-blur-md">
+                <div>
+                  <p class="text-[10px] font-medium uppercase tracking-[0.22em] text-[#D5BE9F]">
+                    {tech.badge}
+                  </p>
+                  <p class="mt-0.5 text-xs text-white/80">{tech.subtitle}</p>
+                </div>
+                <div class="border-l border-white/15 pl-4 text-right">
+                  <p class="font-editorial text-2xl font-medium leading-none text-white">
+                    {tech.metricValue}
+                  </p>
+                  <p class="mt-1 text-[9px] uppercase tracking-[0.2em] text-white/60">
+                    {tech.metricLabel}
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Editorial Details -->
+            <div class="lg:col-span-6">
+              <p class="text-[10px] font-medium uppercase tracking-[0.26em] text-[#A68B6B]">
+                Western Clinical Standard
+              </p>
+              <h3 class="font-editorial mt-3 text-3xl font-medium leading-tight text-[#1A1E1B] sm:text-4xl">
+                {tech.title}
+              </h3>
+              <p class="mt-4 text-sm leading-relaxed text-[#59554E] sm:text-[15px]">
+                {tech.description}
+              </p>
+
+              <ul class="mt-6 space-y-3 border-t border-[#E2DBD0] pt-6">
+                {tech.highlights.map((point) => (
+                  <li class="flex items-start gap-3 text-xs leading-relaxed text-[#3E3C37] sm:text-sm">
+                    <span class="mt-1 flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[#A68B6B]/15 text-[#A68B6B]">
+                      <svg class="h-2.5 w-2.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                      </svg>
+                    </span>
+                    <span>{point}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <div class="mt-8 flex flex-wrap items-center gap-4">
+                <a
+                  href="#appointment"
+                  data-select-service="3D Panoramic & CBCT Diagnostics"
+                  class="btn-luxury group inline-flex items-center gap-3 bg-[#161E19] px-6 py-3.5 text-[10px] font-medium uppercase tracking-[0.22em] text-white hover:bg-[#A68B6B]"
+                >
+                  <span>Experience Digital Care</span>
+                  <span class="transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true">→</span>
+                </a>
+                <a
+                  href="#journey"
+                  class="text-[11px] font-medium uppercase tracking-[0.2em] text-[#66635D] transition hover:text-[#A68B6B]"
+                >
+                  See Your First Visit
+                </a>
+              </div>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<script>
+  const tabBtns = document.querySelectorAll<HTMLButtonElement>('[data-tech-tab]');
+  const tabPanels = document.querySelectorAll<HTMLElement>('[data-tech-panel]');
+
+  tabBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const targetId = btn.dataset.techTab;
+
+      tabBtns.forEach((b) => {
+        const isActive = b.dataset.techTab === targetId;
+        b.setAttribute('aria-selected', String(isActive));
+        b.classList.toggle('border-[#161E19]', isActive);
+        b.classList.toggle('bg-[#161E19]', isActive);
+        b.classList.toggle('text-[#E6D6BE]', isActive);
+        b.classList.toggle('border-[#E2DBD0]', !isActive);
+        b.classList.toggle('bg-[#F6F3EE]', !isActive);
+        b.classList.toggle('text-[#59554E]', !isActive);
+      });
+
+      tabPanels.forEach((panel) => {
+        const isTarget = panel.dataset.techPanel === targetId;
+        panel.classList.toggle('hidden', !isTarget);
+        if (isTarget) {
+          panel.classList.remove('panel-animate');
+          void panel.offsetWidth;
+          panel.classList.add('panel-animate');
+        }
+      });
+    });
+  });
+</script>

@@ -1,0 +1,334 @@
+---
+import { clinicInfo, primaryServices, additionalServices } from '../data/clinic';
+---
+
+<section id="appointment" class="border-t border-[#E2DBD0] bg-white py-20 lg:py-28">
+  <div class="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+    <div class="mx-auto max-w-2xl text-center" data-reveal="up">
+      <p class="text-[11px] font-medium uppercase tracking-[0.28em] text-[#8E7D68]">
+        Visit {clinicInfo.brandName}
+      </p>
+      <h2 class="font-editorial mt-3 text-4xl font-medium tracking-tight text-[#1A1E1B] sm:text-5xl">
+        Book Your Appointment
+      </h2>
+      <p class="mt-3 text-sm leading-relaxed text-[#66635D]">
+        Reserve your preferred time online or visit our Santa Monica Blvd suite. Our concierge team
+        confirms every inquiry within 15 minutes during clinic hours.
+      </p>
+    </div>
+
+    <div class="mt-14 grid items-stretch gap-8 lg:grid-cols-12">
+      <!-- Left: Editorial Appointment Form -->
+      <div
+        class="flex flex-col justify-between rounded-xl border border-[#E2DBD0] bg-[#F6F3EE] p-7 sm:p-9 lg:col-span-6"
+        data-reveal="right"
+      >
+        <div>
+          <h3 class="font-editorial text-3xl font-medium text-[#1A1E1B]">Private Consultation</h3>
+          <p class="mt-1.5 text-xs leading-relaxed text-[#66635D] sm:text-sm">
+            Share your preferred date and treatment below—new patients and same-day emergencies
+            welcome.
+          </p>
+
+          <form id="appointment-form" class="mt-7 space-y-4">
+            <div class="grid gap-4 sm:grid-cols-2">
+              <div>
+                <label
+                  for="patient-name"
+                  class="block text-[10px] font-medium uppercase tracking-[0.2em] text-[#4C4943]"
+                >
+                  Full Name *
+                </label>
+                <input
+                  id="patient-name"
+                  name="name"
+                  type="text"
+                  required
+                  placeholder="Jane Cooper"
+                  class="mt-1.5 w-full border border-[#D8D0C4] bg-white px-4 py-3 text-sm text-[#1A1E1B] placeholder-[#9B958C] outline-none transition focus:border-[#A68B6B]"
+                />
+              </div>
+
+              <div>
+                <label
+                  for="patient-phone"
+                  class="block text-[10px] font-medium uppercase tracking-[0.2em] text-[#4C4943]"
+                >
+                  Phone Number *
+                </label>
+                <input
+                  id="patient-phone"
+                  name="phone"
+                  type="tel"
+                  required
+                  placeholder="(310) 555-0123"
+                  class="mt-1.5 w-full border border-[#D8D0C4] bg-white px-4 py-3 text-sm text-[#1A1E1B] placeholder-[#9B958C] outline-none transition focus:border-[#A68B6B]"
+                />
+              </div>
+            </div>
+
+            <div class="grid gap-4 sm:grid-cols-2">
+              <div>
+                <label
+                  for="patient-email"
+                  class="block text-[10px] font-medium uppercase tracking-[0.2em] text-[#4C4943]"
+                >
+                  Email Address
+                </label>
+                <input
+                  id="patient-email"
+                  name="email"
+                  type="email"
+                  placeholder="jane@example.com"
+                  class="mt-1.5 w-full border border-[#D8D0C4] bg-white px-4 py-3 text-sm text-[#1A1E1B] placeholder-[#9B958C] outline-none transition focus:border-[#A68B6B]"
+                />
+              </div>
+
+              <div>
+                <label
+                  for="preferred-date"
+                  class="block text-[10px] font-medium uppercase tracking-[0.2em] text-[#4C4943]"
+                >
+                  Preferred Date *
+                </label>
+                <input
+                  id="preferred-date"
+                  name="date"
+                  type="date"
+                  required
+                  class="mt-1.5 w-full border border-[#D8D0C4] bg-white px-4 py-3 text-sm text-[#1A1E1B] outline-none transition focus:border-[#A68B6B]"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label
+                for="service-select"
+                class="block text-[10px] font-medium uppercase tracking-[0.2em] text-[#4C4943]"
+              >
+                Treatment Needed
+              </label>
+              <select
+                id="service-select"
+                name="service"
+                class="mt-1.5 w-full border border-[#D8D0C4] bg-white px-4 py-3 text-sm text-[#1A1E1B] outline-none transition focus:border-[#A68B6B]"
+              >
+                <option value="New Patient Exam & Cleaning">New Patient Exam &amp; Cleaning</option>
+                {primaryServices.map((s) => <option value={s.title}>{s.title}</option>)}
+                {additionalServices.map((s) => <option value={s}>{s}</option>)}
+              </select>
+            </div>
+
+            <div>
+              <label
+                for="patient-notes"
+                class="block text-[10px] font-medium uppercase tracking-[0.2em] text-[#4C4943]"
+              >
+                Notes or Insurance Provider (Optional)
+              </label>
+              <textarea
+                id="patient-notes"
+                name="notes"
+                rows="3"
+                placeholder="Preferred morning/afternoon time or PPO provider (Delta Dental, Cigna, MetLife...)"
+                class="mt-1.5 w-full border border-[#D8D0C4] bg-white px-4 py-3 text-sm text-[#1A1E1B] placeholder-[#9B958C] outline-none transition focus:border-[#A68B6B]"
+              ></textarea>
+            </div>
+
+            <button
+              type="submit"
+              class="btn-luxury inline-flex w-full cursor-pointer items-center justify-center gap-3 bg-[#A68B6B] px-6 py-4 text-[11px] font-medium uppercase tracking-[0.22em] text-white hover:bg-[#927757]"
+            >
+              <span>Confirm Appointment Request</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </form>
+
+          <!-- Instant Confirmation Banner -->
+          <div
+            id="appointment-success"
+            class="mt-5 hidden border border-[#A68B6B]/45 bg-white p-5 text-[#1A1E1B]"
+            role="status"
+          >
+            <div class="flex items-start gap-3">
+              <span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#161E19] text-[#D5BE9F]">
+                <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+              </span>
+              <div>
+                <p class="font-editorial text-lg font-semibold">Appointment Request Received</p>
+                <p id="appointment-summary" class="mt-1 text-xs leading-relaxed text-[#59554E]"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Isolated Interactive Leaflet Map + Hours & Contact -->
+      <div id="location" class="flex flex-col gap-6 lg:col-span-6" data-reveal="left">
+        <div
+          class="relative isolate min-h-[380px] flex-1 overflow-hidden rounded-xl border border-[#E2DBD0] bg-[#EDE8E0]"
+        >
+          <div
+            id="clinic-leaflet-map"
+            class="z-0 h-full min-h-[380px] w-full"
+            aria-label="Interactive map showing Western Dental Clinic at 11420 Santa Monica Blvd, Los Angeles"
+          ></div>
+
+          <!-- Floating Directions Card Overlay -->
+          <div
+            class="pointer-events-auto absolute bottom-4 left-4 right-4 z-[450] flex flex-wrap items-center justify-between gap-3 rounded-lg border border-[#E2DBD0] bg-white/95 p-4 shadow-lg backdrop-blur-md"
+          >
+            <div class="flex items-start gap-3">
+              <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#161E19] text-[#D5BE9F]">
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6.5-5.2-6.5-10.5a6.5 6.5 0 1 1 13 0C18.5 15.8 12 21 12 21Z" />
+                  <circle cx="12" cy="10.5" r="2.2" />
+                </svg>
+              </span>
+              <div>
+                <p class="font-editorial text-lg font-semibold leading-tight text-[#1A1E1B]">
+                  {clinicInfo.brandName}
+                </p>
+                <p class="mt-0.5 text-xs text-[#66635D]">
+                  {clinicInfo.addressLine1}, {clinicInfo.addressLine2}
+                </p>
+              </div>
+            </div>
+
+            <a
+              href={clinicInfo.mapDirectionsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 bg-[#A68B6B] px-4 py-2.5 text-[10px] font-medium uppercase tracking-[0.2em] text-white transition hover:bg-[#927757]"
+            >
+              <span>Get Directions</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Hours & Contact Cards -->
+        <div class="grid gap-4 sm:grid-cols-2">
+          <div class="rounded-xl border border-[#E2DBD0] bg-[#F6F3EE] p-5">
+            <h4 class="text-[10px] font-medium uppercase tracking-[0.24em] text-[#8E7D68]">
+              Clinic Hours
+            </h4>
+            <ul class="mt-3 space-y-2 text-xs">
+              {
+                clinicInfo.hours.map((row) => (
+                  <li class="flex items-center justify-between gap-2">
+                    <span class="font-medium text-[#1A1E1B]">{row.days}</span>
+                    <span class="text-[#66635D]">{row.time}</span>
+                  </li>
+                ))
+              }
+            </ul>
+          </div>
+
+          <div class="rounded-xl border border-[#E2DBD0] bg-[#F6F3EE] p-5">
+            <h4 class="text-[10px] font-medium uppercase tracking-[0.24em] text-[#8E7D68]">
+              Direct Concierge
+            </h4>
+            <div class="mt-3 space-y-2 text-xs">
+              <p>
+                <span class="font-medium text-[#1A1E1B]">Phone: </span>
+                <a href={clinicInfo.phoneHref} class="text-[#66635D] transition hover:text-[#A68B6B]">
+                  {clinicInfo.phoneDisplay}
+                </a>
+              </p>
+              <p>
+                <span class="font-medium text-[#1A1E1B]">Email: </span>
+                <a
+                  href={`mailto:${clinicInfo.email}`}
+                  class="text-[#66635D] transition hover:text-[#A68B6B]"
+                >
+                  {clinicInfo.email}
+                </a>
+              </p>
+              <p class="text-[#7B776F]">Complimentary validated patient parking on site.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import L from 'leaflet';
+  import 'leaflet/dist/leaflet.css';
+
+  const mapEl = document.getElementById('clinic-leaflet-map');
+  if (mapEl) {
+    const clinicCoords: [number, number] = [34.0442, -118.4452];
+    const map = L.map(mapEl, {
+      center: [34.0422, -118.4452],
+      zoom: 15,
+      scrollWheelZoom: false,
+      zoomControl: true,
+    });
+
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; OpenStreetMap contributors',
+      maxZoom: 19,
+    }).addTo(map);
+
+    const clinicPin = L.divIcon({
+      className: 'custom-clinic-marker',
+      html: `<div style="position:relative;display:flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:9999px;background:#161E19;border:2.5px solid #D5BE9F;box-shadow:0 10px 25px rgba(22,30,25,0.4);">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#D5BE9F" stroke-width="1.6">
+          <path d="M7.5 3.5c-2.6 0-4.5 2.2-4.5 5.2 0 3.2 1.4 6 2.3 9.5.5 2 1.4 3.3 2.5 3.3 1.2 0 1.8-1.4 2.4-3.4.5-1.6 1.1-2.6 1.8-2.6s1.3 1 1.8 2.6c.6 2 1.2 3.4 2.4 3.4 1.1 0 2-1.3 2.5-3.3.9-3.5 2.3-6.3 2.3-9.5 0-3-1.9-5.2-4.5-5.2-1.8 0-3 .9-4.5.9s-2.7-.9-4.5-.9Z"/>
+        </svg>
+      </div>`,
+      iconSize: [44, 44],
+      iconAnchor: [22, 22],
+      popupAnchor: [0, -24],
+    });
+
+    L.marker(clinicCoords, { icon: clinicPin })
+      .addTo(map)
+      .bindPopup(
+        '<div style="font-family:Inter,sans-serif;padding:2px;"><strong style="color:#161E19;font-size:13px;">Western Dental Clinic</strong><br/><span style="color:#66635D;font-size:11px;">11420 Santa Monica Blvd, Suite 210<br/>Los Angeles, CA 90025</span></div>'
+      )
+      .openPopup();
+  }
+
+  // Pre-select service when clicking any service column
+  const serviceSelect = document.getElementById('service-select') as HTMLSelectElement | null;
+  document.querySelectorAll('[data-select-service]').forEach((link) => {
+    link.addEventListener('click', () => {
+      const value = link.getAttribute('data-select-service');
+      if (serviceSelect && value) {
+        serviceSelect.value = value;
+      }
+    });
+  });
+
+  // Set default date minimum to today
+  const dateInput = document.getElementById('preferred-date') as HTMLInputElement | null;
+  if (dateInput) {
+    dateInput.min = new Date().toISOString().split('T')[0];
+  }
+
+  // Handle appointment form submission
+  const form = document.getElementById('appointment-form') as HTMLFormElement | null;
+  const successBox = document.getElementById('appointment-success');
+  const summaryEl = document.getElementById('appointment-summary');
+
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const data = new FormData(form);
+    const name = String(data.get('name') || '').trim();
+    const service = String(data.get('service') || 'Dental Visit');
+    const date = String(data.get('date') || 'your preferred date');
+    const phone = String(data.get('phone') || '');
+
+    if (summaryEl) {
+      summaryEl.textContent = `Thank you, ${name}. We have logged your request for ${service} on ${date}. Our care concierge will reach out to ${phone} shortly to confirm.`;
+    }
+    successBox?.classList.remove('hidden');
+    form.reset();
+  });
+</script>

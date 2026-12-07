@@ -1,0 +1,146 @@
+---
+import LogoPlaceholder from './LogoPlaceholder.astro';
+
+const navLinks = [
+  { label: 'Services', href: '#services' },
+  { label: 'Technology', href: '#technology' },
+  { label: 'Gallery', href: '#gallery' },
+  { label: 'Journey', href: '#journey' },
+  { label: 'Doctors', href: '#doctors' },
+  { label: 'FAQ', href: '#faq' },
+];
+---
+
+<header
+  id="site-header"
+  class="fixed top-0 z-40 w-full border-b border-white/10 bg-[#141B16]/70 backdrop-blur-md transition-all duration-500"
+>
+  <div
+    id="header-inner"
+    class="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 transition-all duration-500 sm:px-8 lg:px-10"
+  >
+    <LogoPlaceholder theme="dark" />
+
+    <!-- Desktop Editorial Navigation -->
+    <nav class="hidden items-center gap-8 lg:flex" aria-label="Main navigation">
+      {
+        navLinks.map((link) => (
+          <a
+            href={link.href}
+            class="nav-link-editorial text-[11px] font-medium uppercase tracking-[0.22em] text-white/80 transition-colors hover:text-[#D5BE9F]"
+          >
+            {link.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <!-- Desktop CTA + Minimalist Menu Trigger -->
+    <div class="flex items-center gap-4">
+      <a
+        href="#appointment"
+        class="btn-luxury hidden border border-white/40 bg-white/5 px-5 py-2.5 text-[10px] font-medium uppercase tracking-[0.22em] text-white hover:border-[#A68B6B] hover:bg-[#A68B6B] sm:inline-flex"
+      >
+        Book Appointment
+      </a>
+
+      <button
+        id="mobile-menu-btn"
+        type="button"
+        class="inline-flex h-10 w-10 cursor-pointer items-center justify-center text-white/85 transition hover:text-white"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+      >
+        <svg id="icon-open" class="h-5 w-5 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path stroke-linecap="round" d="M4 9h16M4 15h16"></path>
+        </svg>
+        <svg id="icon-close" class="hidden h-5 w-5 transition-transform duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path stroke-linecap="round" d="M6 6l12 12M18 6 6 18"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Smooth Animated Slide-Down Editorial Menu Panel -->
+  <div
+    id="mobile-menu"
+    data-open="false"
+    class="grid grid-rows-[0fr] opacity-0 transition-all duration-400 ease-out data-[open=true]:grid-rows-[1fr] data-[open=true]:opacity-100"
+  >
+    <div class="overflow-hidden border-t border-white/10 bg-[#141B16]/95 backdrop-blur-lg">
+      <div class="mx-auto flex max-w-7xl flex-col gap-3 px-6 pb-7 pt-5 sm:flex-row sm:items-center sm:justify-between">
+        <div class="flex flex-col gap-2 sm:flex-row sm:flex-wrap sm:gap-x-7 sm:gap-y-2">
+          {
+            navLinks.map((link) => (
+              <a
+                href={link.href}
+                class="mobile-nav-link py-1.5 text-xs font-medium uppercase tracking-[0.22em] text-white/85 transition hover:text-[#D5BE9F]"
+              >
+                {link.label}
+              </a>
+            ))
+          }
+          <a
+            href="#transformations"
+            class="mobile-nav-link py-1.5 text-xs font-medium uppercase tracking-[0.22em] text-white/85 transition hover:text-[#D5BE9F]"
+          >
+            Results
+          </a>
+          <a
+            href="#location"
+            class="mobile-nav-link py-1.5 text-xs font-medium uppercase tracking-[0.22em] text-white/85 transition hover:text-[#D5BE9F]"
+          >
+            Location Map
+          </a>
+        </div>
+
+        <a
+          href="#appointment"
+          class="btn-luxury mobile-nav-link mt-2 inline-flex shrink-0 items-center justify-center gap-2 bg-[#A68B6B] px-6 py-3 text-[11px] font-medium uppercase tracking-[0.22em] text-white hover:bg-[#927757] sm:mt-0"
+        >
+          <span>Book Appointment</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<script>
+  const header = document.getElementById('site-header');
+  const headerInner = document.getElementById('header-inner');
+  const btn = document.getElementById('mobile-menu-btn');
+  const menu = document.getElementById('mobile-menu');
+  const iconOpen = document.getElementById('icon-open');
+  const iconClose = document.getElementById('icon-close');
+
+  const setMenuOpen = (open: boolean) => {
+    menu?.setAttribute('data-open', String(open));
+    iconOpen?.classList.toggle('hidden', open);
+    iconClose?.classList.toggle('hidden', !open);
+    btn?.setAttribute('aria-expanded', String(open));
+  };
+
+  btn?.addEventListener('click', () => {
+    const isOpen = menu?.getAttribute('data-open') === 'true';
+    setMenuOpen(!isOpen);
+  });
+
+  document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+    link.addEventListener('click', () => setMenuOpen(false));
+  });
+
+  // Scroll-aware header elevation & compacting
+  const onHeaderScroll = () => {
+    const scrolled = window.scrollY > 40;
+    header?.classList.toggle('bg-[#141B16]/95', scrolled);
+    header?.classList.toggle('bg-[#141B16]/70', !scrolled);
+    header?.classList.toggle('shadow-xl', scrolled);
+    header?.classList.toggle('shadow-black/20', scrolled);
+    headerInner?.classList.toggle('py-3', scrolled);
+    headerInner?.classList.toggle('py-4', !scrolled);
+  };
+
+  window.addEventListener('scroll', onHeaderScroll, { passive: true });
+  onHeaderScroll();
+</script>

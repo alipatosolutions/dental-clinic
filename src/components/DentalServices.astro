@@ -1,0 +1,108 @@
+---
+import { primaryServices, additionalServices } from '../data/clinic';
+---
+
+<section id="services" class="bg-[#F6F3EE] py-20 lg:py-28">
+  <div class="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+    <!-- Centered Editorial Heading -->
+    <div class="text-center" data-reveal="up">
+      <p class="text-[11px] font-medium uppercase tracking-[0.28em] text-[#8E7D68]">
+        Premium Care
+      </p>
+      <h2 class="font-editorial mt-3 text-4xl font-medium tracking-tight text-[#1A1E1B] sm:text-5xl">
+        Our Dental Services
+      </h2>
+    </div>
+
+    <!-- 4-Column Hairline-Divided Services Row -->
+    <div
+      class="mt-14 grid gap-y-12 sm:grid-cols-2 lg:grid-cols-4 lg:gap-y-0 lg:divide-x lg:divide-[#E2DBD0]"
+    >
+      {
+        primaryServices.map((service, idx) => (
+          <a
+            href="#appointment"
+            data-select-service={service.title}
+            data-reveal="up"
+            data-delay={String(idx + 1)}
+            class="group flex flex-col items-center px-6 text-center transition-transform duration-300 hover:-translate-y-1.5"
+          >
+            <!-- Delicate Circular Fine-Line Icon -->
+            <span class="flex h-16 w-16 items-center justify-center rounded-full border border-[#C9C1B6] text-[#4C4943] transition-colors duration-300 group-hover:border-[#A68B6B] group-hover:bg-[#A68B6B] group-hover:text-white">
+              {service.icon === 'tooth' && (
+                <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3">
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M7.5 3.5c-2.6 0-4.5 2.2-4.5 5.2 0 3.2 1.4 6 2.3 9.5.5 2 1.4 3.3 2.5 3.3 1.2 0 1.8-1.4 2.4-3.4.5-1.6 1.1-2.6 1.8-2.6s1.3 1 1.8 2.6c.6 2 1.2 3.4 2.4 3.4 1.1 0 2-1.3 2.5-3.3.9-3.5 2.3-6.3 2.3-9.5 0-3-1.9-5.2-4.5-5.2-1.8 0-3 .9-4.5.9s-2.7-.9-4.5-.9Z"
+                  />
+                </svg>
+              )}
+              {service.icon === 'implant' && (
+                <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3">
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M8.5 3.5c-2 0-3.5 1.5-3.5 3.8 0 2.3 1.2 4.2 3.5 4.7h7c2.3-.5 3.5-2.4 3.5-4.7 0-2.3-1.5-3.8-3.5-3.8-1.5 0-2.4.7-3.5.7s-2-.7-3.5-.7Z"
+                  />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9.5 12v8.5l2.5 1.5 2.5-1.5V12" />
+                  <path stroke-linecap="round" d="M9.5 15h5M9.5 18h5" />
+                </svg>
+              )}
+              {service.icon === 'cosmetic' && (
+                <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3">
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M7.5 4.5c-2.4 0-4 2-4 4.8 0 2.9 1.2 5.4 2 8.6.5 1.8 1.2 2.9 2.2 2.9 1 0 1.6-1.2 2.1-3 .5-1.5 1-2.3 1.7-2.3s1.2.8 1.7 2.3c.5 1.8 1.1 3 2.1 3 1 0 1.7-1.1 2.2-2.9.8-3.2 2-5.7 2-8.6 0-2.8-1.6-4.8-4-4.8-1.6 0-2.7.8-4 .8s-2.4-.8-4-.8Z"
+                  />
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M18.5 3v3M17 4.5h3" />
+                </svg>
+              )}
+              {service.icon === 'braces' && (
+                <svg class="h-7 w-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3">
+                  <path stroke-linecap="round" d="M3 12h18" />
+                  <rect x="5" y="9" width="4.5" height="6" rx="1" />
+                  <rect x="14.5" y="9" width="4.5" height="6" rx="1" />
+                  <circle cx="7.25" cy="12" r="0.8" fill="currentColor" />
+                  <circle cx="16.75" cy="12" r="0.8" fill="currentColor" />
+                </svg>
+              )}
+            </span>
+
+            <h3 class="font-editorial mt-6 text-2xl font-medium text-[#1A1E1B] transition-colors group-hover:text-[#8E7354]">
+              {service.title}
+            </h3>
+
+            <p class="mt-2.5 max-w-[200px] text-xs font-normal leading-relaxed text-[#66635D] sm:text-[13px]">
+              {service.shortDesc}
+            </p>
+
+            <span class="mt-4 text-[10px] font-medium uppercase tracking-[0.2em] text-[#A68B6B] opacity-0 transition-opacity duration-200 group-hover:opacity-100">
+              Schedule Visit →
+            </span>
+          </a>
+        ))
+      }
+    </div>
+
+    <!-- Subtle Western Dental Specialties & Accepted Insurance Bar -->
+    <div class="mt-16 border-t border-[#E2DBD0] pt-8">
+      <div class="flex flex-col items-center justify-between gap-5 text-center md:flex-row md:text-left">
+        <div class="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 md:justify-start">
+          {
+            additionalServices.map((item) => (
+              <span class="inline-flex items-center gap-2 text-xs text-[#59554E]">
+                <span class="h-1 w-1 rounded-full bg-[#A68B6B]"></span>
+                {item}
+              </span>
+            ))
+          }
+        </div>
+        <p class="text-[11px] font-medium uppercase tracking-[0.18em] text-[#8E7D68]">
+          PPO Accepted • Delta • Cigna • MetLife • Aetna
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

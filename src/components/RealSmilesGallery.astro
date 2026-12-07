@@ -1,0 +1,45 @@
+---
+import { galleryShowcase } from '../data/clinic';
+---
+
+<section id="gallery" class="bg-[#161E19] py-20 lg:py-28">
+  <div class="mx-auto max-w-7xl px-5 sm:px-8 lg:px-10">
+    <!-- Centered Editorial Heading -->
+    <div class="text-center" data-reveal="up">
+      <p class="text-[11px] font-medium uppercase tracking-[0.28em] text-[#A69B8C]">
+        Smile Transformations
+      </p>
+      <h2 class="font-editorial mt-3 text-4xl font-medium tracking-tight text-white sm:text-5xl">
+        Real Smiles. Real Results.
+      </h2>
+      <div class="mx-auto mt-5 h-px w-20 bg-[#A68B6B]/60" data-reveal="line"></div>
+    </div>
+
+    <!-- 4-Card Luxury Architectural & Smile Gallery -->
+    <div class="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      {
+        galleryShowcase.map((item, idx) => (
+          <figure
+            class="card-luxury group relative overflow-hidden rounded-xl border border-white/10 bg-[#1E2822] hover:border-[#A68B6B]/50"
+            data-reveal="up"
+            data-delay={String(idx + 1)}
+          >
+            <div class="aspect-square overflow-hidden">
+              <img
+                src={item.image}
+                alt={item.alt}
+                class="h-full w-full object-cover object-center transition-transform duration-700 group-hover:scale-105"
+                loading="lazy"
+              />
+            </div>
+            <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0D130F]/95 via-[#111713]/40 to-transparent transition-opacity duration-300 group-hover:from-[#0D130F]"></div>
+            <figcaption class="absolute inset-x-0 bottom-0 p-5 transition-transform duration-300 group-hover:-translate-y-1">
+              <p class="font-editorial text-xl font-medium text-white">{item.title}</p>
+              <p class="mt-1 text-xs leading-relaxed text-white/70">{item.caption}</p>
+            </figcaption>
+          </figure>
+        ))
+      }
+    </div>
+  </div>
+</section>

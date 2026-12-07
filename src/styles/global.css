@@ -1,0 +1,317 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  /* Luxury Boutique Dental Palette */
+  --color-obsidian-950: #111713;
+  --color-obsidian-900: #161E19;
+  --color-obsidian-800: #1E2822;
+  --color-sand-gold: #A68B6B;
+  --color-sand-gold-hover: #927757;
+  --color-alabaster: #F6F3EE;
+  --color-alabaster-deep: #EDE8E0;
+  --color-warm-border: #E2DBD0;
+  --color-ink-dark: #1A1E1B;
+  --color-ink-muted: #66635D;
+}
+
+:root {
+  --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    color: var(--color-ink-dark);
+    background-color: #F6F3EE;
+  }
+
+  body {
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+/* Top reading progress indicator */
+.scroll-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  width: 100%;
+  transform-origin: left center;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, #A68B6B 0%, #DFC8AA 100%);
+  z-index: 60;
+  pointer-events: none;
+  transition: transform 0.08s linear;
+}
+
+/* =========================================================
+   Scroll-Reveal System (activated cleanly via JS class)
+   ========================================================= */
+.js-animations [data-reveal] {
+  opacity: 0;
+  will-change: opacity, transform;
+  transition:
+    opacity 0.85s var(--ease-luxury),
+    transform 0.85s var(--ease-luxury);
+}
+
+.js-animations [data-reveal="up"] {
+  transform: translate3d(0, 28px, 0);
+}
+
+.js-animations [data-reveal="down"] {
+  transform: translate3d(0, -24px, 0);
+}
+
+.js-animations [data-reveal="left"] {
+  transform: translate3d(32px, 0, 0);
+}
+
+.js-animations [data-reveal="right"] {
+  transform: translate3d(-32px, 0, 0);
+}
+
+.js-animations [data-reveal="scale"] {
+  transform: scale(0.95);
+}
+
+.js-animations [data-reveal="fade"] {
+  transform: none;
+}
+
+.js-animations [data-reveal="line"] {
+  opacity: 1;
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 0.9s var(--ease-luxury);
+}
+
+.js-animations [data-reveal].is-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.js-animations [data-reveal="line"].is-revealed {
+  transform: scaleX(1);
+}
+
+/* Staggered reveal delays */
+.js-animations [data-delay="1"] { transition-delay: 80ms; }
+.js-animations [data-delay="2"] { transition-delay: 160ms; }
+.js-animations [data-delay="3"] { transition-delay: 240ms; }
+.js-animations [data-delay="4"] { transition-delay: 320ms; }
+.js-animations [data-delay="5"] { transition-delay: 400ms; }
+.js-animations [data-delay="6"] { transition-delay: 480ms; }
+
+/* =========================================================
+   Hero Entrance Choreography & Subtle Ken Burns
+   ========================================================= */
+@keyframes hero-fade-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes hero-ken-burns {
+  0% {
+    transform: scale(1.06);
+  }
+  100% {
+    transform: scale(1.01);
+  }
+}
+
+@keyframes gentle-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(4px);
+  }
+}
+
+.hero-ken-burns {
+  animation: hero-ken-burns 14s var(--ease-luxury) forwards;
+}
+
+.hero-stagger {
+  opacity: 0;
+  animation: hero-fade-up 0.9s var(--ease-luxury) forwards;
+}
+
+.hero-stagger-1 { animation-delay: 80ms; }
+.hero-stagger-2 { animation-delay: 200ms; }
+.hero-stagger-3 { animation-delay: 340ms; }
+.hero-stagger-4 { animation-delay: 460ms; }
+.hero-stagger-5 { animation-delay: 600ms; }
+
+.animate-gentle-float {
+  animation: gentle-float 2.8s ease-in-out infinite;
+}
+
+/* =========================================================
+   Luxury Micro-Interactions & Component Transitions
+   ========================================================= */
+.btn-luxury {
+  position: relative;
+  overflow: hidden;
+  transition:
+    background-color 0.35s var(--ease-luxury),
+    transform 0.35s var(--ease-luxury),
+    box-shadow 0.35s var(--ease-luxury),
+    border-color 0.35s var(--ease-luxury);
+}
+
+.btn-luxury::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.22) 50%,
+    transparent 80%
+  );
+  transform: translateX(-120%);
+  transition: transform 0.7s var(--ease-luxury);
+  pointer-events: none;
+}
+
+.btn-luxury:hover::after {
+  transform: translateX(120%);
+}
+
+.btn-luxury:hover {
+  transform: translateY(-1px);
+}
+
+.card-luxury {
+  transition:
+    transform 0.45s var(--ease-luxury),
+    box-shadow 0.45s var(--ease-luxury),
+    border-color 0.35s var(--ease-smooth);
+}
+
+.card-luxury:hover {
+  transform: translateY(-4px);
+}
+
+/* Smooth animated editorial underline for nav links */
+.nav-link-editorial {
+  position: relative;
+}
+
+.nav-link-editorial::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 1px;
+  background-color: #D5BE9F;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 0.35s var(--ease-luxury);
+}
+
+.nav-link-editorial:hover::after,
+.nav-link-editorial.is-active::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
+
+/* Smooth FAQ Accordion Grid Transition */
+.faq-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.4s var(--ease-luxury),
+    opacity 0.35s var(--ease-smooth);
+}
+
+.faq-item[data-open="true"] .faq-body {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.faq-body > div {
+  overflow: hidden;
+}
+
+.faq-chevron {
+  transition: transform 0.35s var(--ease-luxury), color 0.25s ease;
+}
+
+.faq-item[data-open="true"] .faq-chevron {
+  transform: rotate(45deg);
+  color: #A68B6B;
+}
+
+/* Smooth Tab Panel Crossfade */
+@keyframes panel-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.panel-animate {
+  animation: panel-fade-in 0.45s var(--ease-luxury) forwards;
+}
+
+/* Gentle pulse ring for floating WhatsApp button */
+@keyframes whatsapp-ping {
+  0% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  75%, 100% {
+    transform: scale(1.42);
+    opacity: 0;
+  }
+}
+
+.animate-whatsapp-ping {
+  animation: whatsapp-ping 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+/* Respect user motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .js-animations [data-reveal],
+  .hero-stagger,
+  .hero-ken-burns,
+  .animate-gentle-float,
+  .animate-whatsapp-ping,
+  .panel-animate {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}
